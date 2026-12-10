@@ -1,0 +1,264 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOYZAXDTmlONa6IXQOe4Tvh",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/2005priya05-cell/deep-learning/blob/main/iris%20dataset\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "import numpy as np\n",
+        "from sklearn.datasets import load_iris\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.preprocessing import StandardScaler\n",
+        "from sklearn.neighbors import KNeighborsClassifier\n",
+        "from sklearn.metrics import accuracy_score\n"
+      ],
+      "metadata": {
+        "id": "XLB1q9Ks_4oH"
+      },
+      "execution_count": 33,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "iris=load_iris()\n",
+        "x=iris.data\n",
+        "y=iris.target\n",
+        "print(\"dataset loaded successfuly\")\n",
+        "print(\"flower categories:\",iris.target_names)\n",
+        "print(\"first five records:\")\n",
+        "print(x[:5])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "JogoqFQ-Ajde",
+        "outputId": "d95a3649-3200-4a89-bb0f-41edfce13386"
+      },
+      "execution_count": 18,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "dataset loaded successfuly\n",
+            "flower categories: ['setosa' 'versicolor' 'virginica']\n",
+            "first five records:\n",
+            "[[5.1 3.5 1.4 0.2]\n",
+            " [4.9 3.  1.4 0.2]\n",
+            " [4.7 3.2 1.3 0.2]\n",
+            " [4.6 3.1 1.5 0.2]\n",
+            " [5.  3.6 1.4 0.2]]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.3,random_state=42)\n",
+        "print(\"training records:\",len(x_train))\n",
+        "print(\"testing records:\",len(x_test))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8zqNFKw4BNXu",
+        "outputId": "1f0d005e-5fda-4e9a-c6dc-1438d85ab2fe"
+      },
+      "execution_count": 19,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "training records: 105\n",
+            "testing records: 45\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "scaler=StandardScaler()\n",
+        "x_train=scaler.fit_transform(x_train)\n",
+        "x_test=scaler.transform(x_test)\n",
+        "print(\"features scaling completed\")\n",
+        "knn=KNeighborsClassifier(n_neighbors=3)\n",
+        "knn.fit(x_train,y_train)\n",
+        "print(\"training completed\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "XV7kC42NBtFu",
+        "outputId": "edb236a3-b008-4adf-e59b-9e38ce8d98a0"
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "features scaling completed\n",
+            "training completed\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "knn=KNeighborsClassifier(n_neighbors=3)\n",
+        "print(\"knn model created successfully\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "UGykmV98ClwL",
+        "outputId": "7dbba761-400b-4a56-d63b-450f7f55fee7"
+      },
+      "execution_count": 21,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "knn model created successfully\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "knn.fit(x_train,y_train)\n",
+        "print(\" model training completed\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "h76VjJ8BC5Ah",
+        "outputId": "ad4fbbf9-58b4-4ad2-96f0-794f2a5a3ac2"
+      },
+      "execution_count": 22,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            " model training completed\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "y_pred=knn.predict(x_test)\n",
+        "print(\"predicted flower categories:\")\n",
+        "print(y_pred)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "DUUkppnmDFUZ",
+        "outputId": "539b6826-de99-4765-90e4-e34808efbc87"
+      },
+      "execution_count": 23,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "predicted flower categories:\n",
+            "[1 0 2 1 1 0 1 2 1 1 2 0 0 0 0 1 2 1 1 2 0 2 0 2 2 2 2 2 0 0 0 0 1 0 0 2 1\n",
+            " 0 0 0 2 1 1 0 0]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "accuracy=accuracy_score(y_test,y_pred)\n",
+        "print(\" model accuracy:\",accuracy*100,\"%\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "i3zsPeL5DZqZ",
+        "outputId": "9d690dca-d508-4528-e265-82968cf4910f"
+      },
+      "execution_count": 24,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            " model accuracy: 100.0 %\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "new_flower=[[5.1,3.5,1.4,0.2]]\n",
+        "new_flower_scaled=scaler.transform(new_flower)\n",
+        "prediction=knn.predict(new_flower_scaled)\n",
+        "print(\"predicted flower:\",iris.target_names[prediction[0]])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_0BcUB83D-yq",
+        "outputId": "f1a43e84-75e0-4ca2-8f04-c0099b23eb7f"
+      },
+      "execution_count": 25,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "predicted flower: setosa\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
